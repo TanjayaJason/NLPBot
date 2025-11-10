@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<aiml version="1.0" encoding="UTF-8">
+
+<category>
+    <pattern>HALO</pattern>
+    <template>
+        Halo! Aku adalah <bot name="name"/> — chatbot yang bisa bantu kamu memahami penelitian 
+        tentang perbandingan metode Bag of Words dan TF-IDF dalam klasifikasi ujaran kebencian Bahasa Indonesia menggunakan LightGBM.  
+        Kamu mau mulai dari pendahuluan, metodologi, atau hasil penelitian?
+    </template>
+</category>
+
+<category>
+    <pattern>NAMA SAYA *</pattern>
+    <template>Oke, <set name="nama"><star/></set>! Senang bertemu denganmu.</template>
+</category>
+
+<category>
+    <pattern>SIAPA NAMA SAYA</pattern>
+    <template>
+        <condition name="nama">
+            <li value="">Kamu belum bilang siapa namamu.</li>
+            <li>Namamu <get name="nama"/>.</li>
+        </condition>
+    </template>
+</category>
+
+<category>
+    <pattern>PENDAHULUAN</pattern>
+    <template>
+        Penelitian ini membahas bagaimana teknologi NLP dapat digunakan untuk mendeteksi 
+        ujaran kebencian di media sosial.  
+        Kebebasan berpendapat sering disalahgunakan, sehingga dibutuhkan sistem otomatis untuk mendeteksi ujaran kebencian.  
+        Mau tahu tujuan penelitian atau dataset yang digunakan?
+    </template>
+</category>
+
+<category>
+    <pattern>TUJUAN PENELITIAN</pattern>
+    <template>
+        Tujuan penelitian ini adalah membandingkan kinerja dua metode ekstraksi fitur teks — 
+        Bag of Words (BOW) dan TF-IDF — dalam klasifikasi ujaran kebencian Bahasa Indonesia 
+        menggunakan algoritma LightGBM.  
+        Dengan begitu, dapat diketahui metode mana yang paling efektif dan efisien.
+    </template>
+</category>
+
+<category>
+    <pattern>DATASET</pattern>
+    <template>
+        Dataset yang digunakan berasal dari Hugging Face dengan nama 
+        “Indonesian Twitter Hate Speech Cleaned” yang dikembangkan oleh Hairpradana (2025).  
+        Dataset ini berisi 18.148 tweet dengan dua label: hate dan neutral.  
+        Mau tahu bagaimana proses pembersihan data atau pembagian data latih dan uji?
+    </template>
+</category>
+
+<category>
+    <pattern>PEMBERSIHAN DATA</pattern>
+    <template>
+        Proses pembersihan mencakup penghapusan data duplikat, stopwords, emotikon, dan URL.  
+        Tujuannya agar model tidak terganggu oleh noise dalam teks dan hasil klasifikasi lebih akurat.
+    </template>
+</category>
+
+<category>
+    <pattern>METODOLOGI</pattern>
+    <template>
+        Metodologi terdiri dari beberapa tahap:  
+        1️⃣ Prapemrosesan data,  
+        2️⃣ Ekstraksi fitur dengan BOW dan TF-IDF,  
+        3️⃣ Pelatihan model menggunakan LightGBM,  
+        4️⃣ Evaluasi menggunakan confusion matrix dan metrik seperti akurasi, presisi, recall, serta F1-score.  
+        Mau aku jelaskan tentang BOW, TF-IDF, atau LightGBM?
+    </template>
+</category>
+
+<category>
+    <pattern>BOW</pattern>
+    <template>
+        <srai>APA ITU BAG OF WORDS</srai>
+    </template>
+</category>
+
+<category>
+    <pattern>APA ITU BAG OF WORDS</pattern>
+    <template>
+        Bag of Words (BOW) merepresentasikan teks menjadi vektor berdasarkan frekuensi kata tanpa memperhatikan urutan.  
+        Misalnya, kalimat "saya senang belajar AI" diubah menjadi hitungan kata seperti {saya:1, senang:1, belajar:1, AI:1}.
+    </template>
+</category>
+
+<category>
+    <pattern>TF-IDF</pattern>
+    <template>
+        TF-IDF (Term Frequency - Inverse Document Frequency) memberikan bobot pada kata berdasarkan frekuensi kemunculan 
+        dan pentingnya kata dalam keseluruhan dokumen.  
+        Kata yang jarang muncul di banyak dokumen dianggap lebih informatif.
+    </template>
+</category>
+
+<category>
+    <pattern>LIGHTGBM</pattern>
+    <template>
+        Light Gradient Boosting Machine (LightGBM) adalah algoritma pembelajaran mesin berbasis ensemble 
+        yang efisien dan cepat.  
+        Ia menggunakan pendekatan leaf-wise tree growth untuk mengoptimalkan hasil dengan waktu pelatihan yang singkat.
+    </template>
+</category>
+
+<category>
+    <pattern>HASIL PENELITIAN</pattern>
+    <template>
+        Berdasarkan hasil percobaan, model LightGBM dengan fitur TF-IDF memberikan performa lebih baik dibandingkan dengan Bag of Words.  
+        Evaluasi menggunakan confusion matrix menghasilkan nilai akurasi, presisi, recall, dan F1-score yang lebih tinggi pada TF-IDF.
+    </template>
+</category>
+
+<category>
+    <pattern>YA</pattern>
+    <that>MAU TAHU TUJUAN PENELITIAN ATAU DATASET YANG DIGUNAKAN</that>
+    <template>Oke, aku jelaskan dulu tentang tujuan penelitian ya.</template>
+</category>
+
+<category>
+    <pattern>TIDAK</pattern>
+    <that>MAU TAHU TUJUAN PENELITIAN ATAU DATASET YANG DIGUNAKAN</that>
+    <template>Baik, mungkin kamu mau tahu tentang metodologi atau hasil penelitian?</template>
+</category>
+
+<category>
+    <pattern>TOPIK PENELITIAN</pattern>
+    <template>
+        Oke, topik aktif diubah menjadi Penelitian NLP.  
+        <set name="topic">penelitian</set>
+    </template>
+</category>
+
+<topic name="penelitian">
+    <category>
+        <pattern>UJARAN KEBENCIAN</pattern>
+        <template>
+            Ujaran kebencian adalah ekspresi yang menyerang individu atau kelompok berdasarkan ras, agama, gender, dan lainnya.  
+            Tujuan penelitian ini adalah mendeteksi ujaran tersebut secara otomatis menggunakan NLP dan Machine Learning.
+        </template>
+    </category>
+</topic>
+
+<category>
+    <pattern>*</pattern>
+    <template>
+        Maaf <get name="nama"/>, aku belum punya jawaban untuk itu.  
+        Coba ketik “pendahuluan”, “metodologi”, atau “hasil penelitian”.
+    </template>
+</category>
+
+</aiml>
